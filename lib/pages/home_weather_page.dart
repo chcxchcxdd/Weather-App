@@ -6,7 +6,8 @@ import '../services/current_weather_service.dart';
 import '../pages/settings_weather_page.dart';
 
 class WeatherPage extends StatefulWidget {
-  WeatherPage({Key? key}) : super(key: key);
+  const WeatherPage({super.key});
+  @override
   State<WeatherPage> createState() => _WeatherPageState();
 }
 
@@ -55,11 +56,7 @@ class _WeatherPageState extends State<WeatherPage> {
   Future<void> _loadSavedCityName() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? savedCityName = prefs.getString('lastCityName');
-    if (savedCityName != null) {
-      _searchCity(savedCityName);
-    } else {
-      _fetchWeather();
-    }
+    _searchCity(savedCityName!);
   }
 
   Future<void> _refreshWeatherForCurrentLocation() async {
@@ -72,7 +69,7 @@ class _WeatherPageState extends State<WeatherPage> {
         });
 
         _updateLocationText('Refreshed data for: ${_weather?.currentName}');
-        Future.delayed(Duration(seconds: 1), () {
+        Future.delayed(const Duration(seconds: 1), () {
           setState(() {
             _updateLocationText(_isCurrentLocation
                 ? 'Current location: $cityName'
@@ -88,7 +85,7 @@ class _WeatherPageState extends State<WeatherPage> {
           });
 
           _updateLocationText('Refreshed data for: ${_weather?.currentName}');
-          Future.delayed(Duration(seconds: 1), () {
+          Future.delayed(const Duration(seconds: 1), () {
             setState(() {
               _updateLocationText(_isCurrentLocation
                   ? 'Current location: ${_weather?.currentName}'
@@ -104,7 +101,7 @@ class _WeatherPageState extends State<WeatherPage> {
 
   void _updateLocationText(String location) {
     setState(() {
-      _locationText = _isCurrentLocation ? '$location' : location;
+      _locationText = _isCurrentLocation ? location : location;
     });
   }
 
@@ -128,21 +125,21 @@ class _WeatherPageState extends State<WeatherPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 30, 30, 30),
+      backgroundColor: const Color.fromARGB(255, 30, 30, 30),
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
           child: Column(
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildWeatherContainer(),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildSearchContainer(),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               _buildWeatherInfoContainer(),
@@ -152,9 +149,9 @@ class _WeatherPageState extends State<WeatherPage> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Colors.white,
-        backgroundColor: Color.fromARGB(255, 50, 50, 50),
+        backgroundColor: const Color.fromARGB(255, 50, 50, 50),
         currentIndex: _currentIndex,
-        items: [
+        items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home',
@@ -188,9 +185,9 @@ class _WeatherPageState extends State<WeatherPage> {
     return Container(
       width: 400,
       height: 300,
-      padding: EdgeInsets.all(15),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: Color.fromARGB(50, 105, 105, 105),
+        color: const Color.fromARGB(50, 105, 105, 105),
         borderRadius: BorderRadius.circular(25),
       ),
       child: Column(
@@ -200,18 +197,18 @@ class _WeatherPageState extends State<WeatherPage> {
               Text(
                 _weather?.currentName != null
                     ? (_weather!.currentName.length > 16
-                        ? _weather!.currentName.substring(0, 16) + "..."
+                        ? "${_weather!.currentName.substring(0, 16)}..."
                         : _weather!.currentName)
                     : "Loading city...",
-                style: TextStyle(color: Colors.white, fontSize: 28),
+                style: const TextStyle(color: Colors.white, fontSize: 28),
               ),
               ElevatedButton(
                 onPressed: _refreshWeatherForCurrentLocation,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(50, 235, 235, 235),
-                  shape: CircleBorder(),
+                  backgroundColor: const Color.fromARGB(50, 235, 235, 235),
+                  shape: const CircleBorder(),
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.refresh,
                   color: Colors.white,
                 ),
@@ -223,7 +220,7 @@ class _WeatherPageState extends State<WeatherPage> {
               Expanded(
                 child: Column(
                   children: [
-                    Text(
+                    const Text(
                       'Actual',
                       style: TextStyle(
                         color: Colors.white,
@@ -232,7 +229,7 @@ class _WeatherPageState extends State<WeatherPage> {
                     ),
                     Text(
                       '${_weather?.currentTemp.round()}°C',
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 28,
                       ),
@@ -247,7 +244,7 @@ class _WeatherPageState extends State<WeatherPage> {
                         ? Image.network(
                             'https://openweathermap.org/img/wn/${_weather?.currentIcon}@2x.png',
                           )
-                        : Text('null'),
+                        : const Text('null'),
                   ],
                 ),
               ),
@@ -255,13 +252,13 @@ class _WeatherPageState extends State<WeatherPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
+                    const Text(
                       'Feels Like',
                       style: TextStyle(color: Colors.white, fontSize: 18),
                     ),
                     Text(
                       '${_weather?.currentTempFeelsLike.round()}°C',
-                      style: TextStyle(color: Colors.white, fontSize: 28),
+                      style: const TextStyle(color: Colors.white, fontSize: 28),
                     ),
                   ],
                 ),
@@ -270,9 +267,9 @@ class _WeatherPageState extends State<WeatherPage> {
           ),
           Text(
             _weather?.currentDescription ?? "",
-            style: TextStyle(color: Colors.white, fontSize: 18),
+            style: const TextStyle(color: Colors.white, fontSize: 18),
           ),
-          SizedBox(
+          const SizedBox(
             height: 82,
           ),
           Row(
@@ -281,10 +278,7 @@ class _WeatherPageState extends State<WeatherPage> {
                 child: Align(
                   alignment: Alignment.bottomRight,
                   child: Text(
-                    'Last Update: ' +
-                        DateFormat('yyyy-MM-dd HH:mm').format(
-                            _weather?.currentLastUpdated ?? DateTime.now()) +
-                        ' UTC',
+                    'Last Update: ${DateFormat('yyyy-MM-dd HH:mm').format(_weather?.currentLastUpdated ?? DateTime.now())} UTC',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 10,
@@ -304,7 +298,7 @@ class _WeatherPageState extends State<WeatherPage> {
       width: 400,
       height: 80,
       decoration: BoxDecoration(
-        color: Color.fromARGB(50, 105, 105, 105),
+        color: const Color.fromARGB(50, 105, 105, 105),
         borderRadius: BorderRadius.circular(25.0),
       ),
       child: Column(
@@ -314,16 +308,16 @@ class _WeatherPageState extends State<WeatherPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Padding(
-                padding: EdgeInsets.only(left: 0),
+                padding: const EdgeInsets.only(left: 0),
                 child: ElevatedButton(
                   onPressed: () {
                     _fetchWeather();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color.fromARGB(50, 235, 235, 235),
-                    shape: CircleBorder(),
+                    backgroundColor: const Color.fromARGB(50, 235, 235, 235),
+                    shape: const CircleBorder(),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.my_location,
                     color: Colors.white,
                   ),
@@ -331,29 +325,29 @@ class _WeatherPageState extends State<WeatherPage> {
               ),
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(right: 20),
+                  padding: const EdgeInsets.only(right: 20),
                   child: Align(
                     alignment: Alignment.center,
                     child: Container(
                       height: 42,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 0),
                       decoration: BoxDecoration(
-                        color: Color.fromARGB(50, 235, 235, 235),
+                        color: const Color.fromARGB(50, 235, 235, 235),
                         borderRadius: BorderRadius.circular(25.0),
                       ),
                       child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.search,
                             color: Colors.white,
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: TextField(
                               controller: _searchController,
-                              style: TextStyle(color: Colors.white),
-                              decoration: InputDecoration(
+                              style: const TextStyle(color: Colors.white),
+                              decoration: const InputDecoration(
                                 hintText: 'Search...',
                                 hintStyle: TextStyle(color: Colors.white),
                                 border: InputBorder.none,
@@ -373,11 +367,11 @@ class _WeatherPageState extends State<WeatherPage> {
             ],
           ),
           AnimatedOpacity(
-            duration: Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 500),
             opacity: _weather != null ? 1.0 : 0.0,
             child: Text(
               _weather != null ? _locationText : 'Location not found',
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 12,
               ),
@@ -392,14 +386,14 @@ class _WeatherPageState extends State<WeatherPage> {
     return Container(
       width: 400,
       height: 300,
-      padding: EdgeInsets.all(15),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: Color.fromARGB(50, 105, 105, 105),
+        color: const Color.fromARGB(50, 105, 105, 105),
         borderRadius: BorderRadius.circular(25),
       ),
       child: Column(
         children: [
-          Align(
+          const Align(
             alignment: Alignment.topCenter,
             child: Text(
               'Current Conditions',
@@ -410,7 +404,7 @@ class _WeatherPageState extends State<WeatherPage> {
               ),
             ),
           ),
-          SizedBox(height: 16.0),
+          const SizedBox(height: 16.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -418,19 +412,19 @@ class _WeatherPageState extends State<WeatherPage> {
                 'Wind',
                 '${_weather?.currentWindSpeed} m/s',
               ),
-              SizedBox(width: 16.0),
+              const SizedBox(width: 16.0),
               _buildCityWeatherContainer(
                 'Humidity',
                 '${_weather?.currentHumidity} %',
               ),
-              SizedBox(width: 16.0),
+              const SizedBox(width: 16.0),
               _buildCityWeatherContainer(
                 'Pressure',
                 '${_weather?.currentPressure} hPa',
               ),
             ],
           ),
-          SizedBox(height: 16.0),
+          const SizedBox(height: 16.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -438,12 +432,12 @@ class _WeatherPageState extends State<WeatherPage> {
                 'Max Temp',
                 '${_weather?.currentTempMax} °C',
               ),
-              SizedBox(width: 16.0),
+              const SizedBox(width: 16.0),
               _buildCityWeatherContainer(
                 'Cloudiness',
                 '${_weather?.currentClouds} %',
               ),
-              SizedBox(width: 16.0),
+              const SizedBox(width: 16.0),
               _buildCityWeatherContainer(
                 'Min Temp',
                 '${_weather?.currentTempMin} °C',
@@ -459,10 +453,10 @@ class _WeatherPageState extends State<WeatherPage> {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
-          color: Color.fromARGB(50, 105, 105, 105),
+          color: const Color.fromARGB(50, 105, 105, 105),
           borderRadius: BorderRadius.circular(25.0),
         ),
-        padding: EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(8.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -489,7 +483,7 @@ class _WeatherPageState extends State<WeatherPage> {
               alignment: Alignment.center,
               child: Text(
                 value,
-                style: TextStyle(color: Colors.white),
+                style: const TextStyle(color: Colors.white),
               ),
             ),
           ],

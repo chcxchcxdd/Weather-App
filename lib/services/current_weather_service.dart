@@ -51,7 +51,7 @@ class CurrentWeatherService {
   }
 
   Future<CurrentWeather> getWeatherWithDefaultApiKey(String cityName) async {
-    final defaultApiKey = '';
+    const defaultApiKey = '';
 
     print('Using default API key: $defaultApiKey');
     final response = await http.get(

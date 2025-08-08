@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import '../services/current_weather_service.dart';
 
 class SettingsWeatherPage extends StatefulWidget {
+  const SettingsWeatherPage({super.key});
+
+  @override
   _SettingsWeatherPageState createState() => _SettingsWeatherPageState();
 }
 
 class _SettingsWeatherPageState extends State<SettingsWeatherPage> {
   int _currentIndex = 1;
-  TextEditingController _apiKeyController = TextEditingController();
+  final TextEditingController _apiKeyController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -24,23 +27,23 @@ class _SettingsWeatherPageState extends State<SettingsWeatherPage> {
               children: [
                 TextField(
                   controller: _apiKeyController,
-                  decoration: InputDecoration(
+                  decoration: const InputDecoration(
                     labelText: 'Enter API Key',
                     labelStyle: TextStyle(color: Colors.white),
                     focusedBorder: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.white),
                     ),
                   ),
-                  style: TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Colors.white),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () async {
                     String newApiKey = _apiKeyController.text;
                     try {
                       await CurrentWeatherService().setApiKey(newApiKey);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
+                        const SnackBar(
                           content: Text('API Key updated'),
                           behavior: SnackBarBehavior.floating,
                           margin: EdgeInsets.all(80),
@@ -51,7 +54,7 @@ class _SettingsWeatherPageState extends State<SettingsWeatherPage> {
                         SnackBar(
                           content: Text('Error: $error'),
                           behavior: SnackBarBehavior.floating,
-                          margin: EdgeInsets.all(80),
+                          margin: const EdgeInsets.all(80),
                         ),
                       );
                     }
@@ -59,7 +62,7 @@ class _SettingsWeatherPageState extends State<SettingsWeatherPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(50, 235, 235, 235),
                   ),
-                  child: Text(
+                  child: const Text(
                     'Save API Key',
                     style: TextStyle(color: Colors.white),
                   ),
@@ -67,12 +70,12 @@ class _SettingsWeatherPageState extends State<SettingsWeatherPage> {
               ],
             ),
           ),
-          Spacer(),
+          const Spacer(),
           BottomNavigationBar(
             selectedItemColor: Colors.white,
-            backgroundColor: Color.fromARGB(255, 50, 50, 50),
+            backgroundColor: const Color.fromARGB(255, 50, 50, 50),
             currentIndex: _currentIndex,
-            items: [
+            items: const [
               BottomNavigationBarItem(
                 icon: Icon(Icons.home),
                 label: 'Home',
